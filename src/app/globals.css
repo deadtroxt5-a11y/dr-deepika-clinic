@@ -1,0 +1,618 @@
+@import "tailwindcss";
+
+/* ── Luxury Architectural Sanctuary Design Tokens ──────────────────────────
+   Alabaster #F7F5F0 · Espresso Ink #1C1B18 · Botanical Pine #1B2E28 ·
+   Hairline #DAD5CA · Muted Stone #5A5750 (6.3:1 on #F7F5F0) ·
+   Burnished Bronze #9E6240 (accent).                                   */
+:root {
+  color-scheme: light;
+  --page-bg: #F7F5F0;
+  --page-fg: #1C1B18;
+  --default-ease: ease-in-out;
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-menu: cubic-bezier(0.6, 0.14, 0, 1);
+}
+
+@theme inline {
+  --color-cream: #F7F5F0;
+  --color-sand: #EFECE4;
+  --color-sage-light: #E6E2D8;
+  --color-sage: #DAD5CA;
+  --color-deep-sage: #1B2E28;
+  --color-tide: #1B2E28;
+  --color-forest: var(--page-fg);
+  --color-muted-ink: #5A5750;
+  --color-terracotta: #9E6240;
+  --color-bronze: #C49A5B;
+  --color-lavender-mist: #EAE6DD;
+  --color-alert-rose: #9E2A2B;
+  --color-marigold: #1B2E28;
+
+  --font-display: var(--font-erode), "Georgia", serif;
+  --font-sans: var(--font-general), "Segoe UI", system-ui, sans-serif;
+
+  --shadow-soft: 0 18px 45px -24px rgba(27, 46, 40, 0.16);
+  --shadow-lift: 0 24px 60px -24px rgba(27, 46, 40, 0.24);
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: clip;
+}
+
+body {
+  background: var(--page-bg);
+  color: var(--page-fg);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.7;
+  overflow-x: clip;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+@media (min-width: 640px) {
+  body { font-size: 18px; }
+}
+
+::selection {
+  background: rgba(196, 154, 91, 0.28);
+  color: #1C1B18;
+}
+
+:focus-visible {
+  outline: 2px solid #1B2E28;
+  outline-offset: 3px;
+}
+footer :focus-visible,
+[data-dark] :focus-visible {
+  outline-color: #C49A5B;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+  }
+}
+
+/* Shared form field look — crisp architectural hairline */
+.field {
+  width: 100%;
+  min-height: 48px;
+  border-radius: 4px;
+  border: 1px solid #C8C1B4;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 0.65rem 1rem;
+  color: #1C1B18;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.field:focus {
+  border-color: #1B2E28;
+  background: #FFFFFF;
+  outline: 2px solid rgba(196, 154, 91, 0.45);
+  outline-offset: 0;
+}
+.field::placeholder { color: #78746B; }
+
+/* ── Ambient video backdrop & 50-50 frosted architectural surfaces ───────── */
+.ambient-video {
+  filter: saturate(0.95) contrast(1.04);
+  transform: scale(1.02);
+}
+.glass-surface {
+  background: rgba(247, 245, 240, 0.5);
+  backdrop-filter: blur(12px) saturate(1.1);
+  -webkit-backdrop-filter: blur(12px) saturate(1.1);
+}
+.glass-card {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(16px) saturate(1.15);
+  -webkit-backdrop-filter: blur(16px) saturate(1.15);
+  box-shadow: 0 22px 50px -28px rgba(27, 46, 40, 0.22);
+}
+.glass-dark {
+  background: rgba(27, 46, 40, 0.88);
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+}
+
+/* Hairline top scroll-progress indicator (pure CSS scroll-driven) */
+.scroll-meter {
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-meter {
+      animation: scroll-meter-grow linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+}
+@keyframes scroll-meter-grow {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* ── Native <details> & FAQ accordions (smooth 420ms cubic-bezier) ────── */
+.dd-summary { list-style: none; cursor: pointer; }
+.dd-summary::-webkit-details-marker { display: none; }
+.dd-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.dd-body > div { overflow: hidden; min-height: 0; }
+details[open] > .dd-body { grid-template-rows: 1fr; }
+.dd-icon { transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+details[open] .dd-icon-chevron { transform: rotate(180deg); }
+details[open] .dd-icon-plus { transform: rotate(45deg); }
+
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0.4;
+  transition: grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease;
+}
+.faq-body[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+.faq-body > div { overflow: hidden; min-height: 0; }
+
+/* ── Wrap-up overlapping section sheets & smooth scroll lift ──────────── */
+.sheet-wrap {
+  border-top-left-radius: 1.75rem;
+  border-top-right-radius: 1.75rem;
+  box-shadow: 0 -22px 56px -26px rgba(27, 46, 40, 0.16);
+}
+@media (min-width: 768px) {
+  .sheet-wrap {
+    border-top-left-radius: 2.75rem;
+    border-top-right-radius: 2.75rem;
+  }
+}
+
+@keyframes scroll-lift-in {
+  from { transform: translateY(14px) scale(0.99); }
+  to { transform: translateY(0) scale(1); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-lift {
+      animation: scroll-lift-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 32%;
+    }
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-row:hover .dd-body,
+  .service-row:has(.service-sum:focus-visible) .dd-body { grid-template-rows: 1fr; }
+  .service-row:hover .dd-icon-plus { transform: rotate(45deg); }
+}
+
+/* ── DrawCheck confirmation tick (pure CSS stroke draw on mount) ─────── */
+.draw-path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .draw-circle { stroke-dashoffset: 1; animation: draw-stroke 0.75s ease-in-out both; }
+  .draw-tick { stroke-dashoffset: 1; animation: draw-stroke 0.45s ease-out 0.55s both; }
+}
+@keyframes draw-stroke { to { stroke-dashoffset: 0; } }
+
+/* ── Loading skeletons ───────────────────────────────────────────────── */
+.skeleton {
+  background: color-mix(in srgb, #1B2E28 12%, transparent);
+  border-radius: 4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .skeleton { animation: skeleton-pulse 1.4s ease-in-out infinite; }
+}
+@keyframes skeleton-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+
+/* ── C2: Headline reveal (pure CSS, staggered 90ms/line, once on load) ── */
+@keyframes headline-rise {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .headline-line {
+    animation: headline-rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+/* ── C3: Concern ticker (40s CSS marquee, pause on hover/focus-within) ─── */
+@keyframes ticker-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.ticker-track {
+  display: flex;
+  width: max-content;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ticker-track {
+    animation: ticker-scroll 40s linear infinite;
+  }
+  .ticker-wrap:hover .ticker-track,
+  .ticker-wrap:focus-within .ticker-track {
+    animation-play-state: paused;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ticker-track {
+    animation: none;
+    width: auto;
+    flex-wrap: wrap;
+  }
+  .ticker-dup {
+    display: none;
+  }
+}
+
+/* ── C4: Scroll-driven clip-path reveal for images only ───────────────── */
+@keyframes img-clip-reveal {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .img-reveal {
+      clip-path: inset(0 0 100% 0);
+      animation: img-clip-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+}
+
+/* ── C6: Cross-document View Transitions ─────────────────────────────── */
+@view-transition {
+  navigation: auto;
+}
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 200ms;
+    animation-timing-function: ease-out;
+  }
+}
+
+/* ── C7: Primary button sliding label (250ms, hover & focus-visible) ──── */
+.btn-slide-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  overflow: clip;
+}
+.btn-slide-primary,
+.btn-slide-clone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+}
+.btn-slide-clone {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateY(115%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn-slide-primary,
+  .btn-slide-clone {
+    transition: transform 250ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .btn-slide:not(:disabled):hover .btn-slide-primary,
+  .btn-slide:not(:disabled):focus-visible .btn-slide-primary {
+    transform: translateY(-115%);
+  }
+  .btn-slide:not(:disabled):hover .btn-slide-clone,
+  .btn-slide:not(:disabled):focus-visible .btn-slide-clone {
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-slide-clone {
+    display: none;
+  }
+}
+
+/* ── C9: Booking slot stagger (60ms) & 150ms press animation ──────────── */
+@keyframes slot-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes slot-press {
+  0% { transform: scale(1); }
+  45% { transform: scale(0.96); }
+  100% { transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .slot-enter {
+    animation: slot-fade-in 240ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--slot-i, 0) * 60ms);
+  }
+  .slot-btn {
+    transition: transform 150ms cubic-bezier(0.2, 0.7, 0.2, 1), background-color 150ms ease, border-color 150ms ease;
+  }
+  .slot-btn:active {
+    transform: scale(0.97);
+  }
+  .slot-btn:has(input:checked) {
+    animation: slot-press 150ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+}
+
+/* ── Interactive panel fade on concern switch ────────────────────────── */
+@keyframes panel-reveal {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .panel-reveal {
+    animation: panel-reveal 280ms var(--ease-out-quint) both;
+  }
+}
+
+/* ── Aventura Dental Arts Signature Animations & Micro-Interactions ────── */
+
+/* 1. Rolling text link + dual sweeping underline (.ada-link) */
+.ada-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.ada-link-roll {
+  position: relative;
+  display: inline-block;
+  overflow: clip;
+  line-height: 1.25;
+}
+.ada-link-roll > span {
+  display: block;
+  transition: transform 0.7s var(--ease-out-quint);
+}
+.ada-link-roll > span[aria-hidden="true"] {
+  position: absolute;
+  left: 0;
+  top: 105%;
+}
+.ada-link:hover .ada-link-roll > span:first-child,
+.ada-link:focus-visible .ada-link-roll > span:first-child {
+  transform: translateY(-108%);
+}
+.ada-link:hover .ada-link-roll > span[aria-hidden="true"],
+.ada-link:focus-visible .ada-link-roll > span[aria-hidden="true"] {
+  transform: translateY(-105%);
+}
+.ada-underline {
+  position: relative;
+}
+.ada-underline::before,
+.ada-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform-origin: left center;
+  transition: transform 0.65s var(--ease-out-quint);
+}
+.ada-underline::before {
+  transform: scaleX(1);
+}
+.ada-underline::after {
+  transform: scaleX(0);
+  transition-delay: 0.18s;
+}
+.ada-link:hover .ada-underline::before,
+.ada-link:focus-visible .ada-underline::before {
+  transform-origin: right center;
+  transform: scaleX(0);
+}
+.ada-link:hover .ada-underline::after,
+.ada-link:focus-visible .ada-underline::after {
+  transform: scaleX(1);
+}
+
+/* 2. Diagonal corner arrow swap (.ada-arrow) */
+.ada-arrow {
+  position: relative;
+  display: inline-flex;
+  width: 1.05em;
+  height: 1.05em;
+  overflow: clip;
+  flex-shrink: 0;
+}
+.ada-arrow > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.34s var(--default-ease);
+}
+.ada-arrow > svg:last-child {
+  transform: translate(-110%, 110%);
+}
+.group:hover .ada-arrow > svg:first-child,
+.ada-link:hover .ada-arrow > svg:first-child,
+.ada-link:focus-visible .ada-arrow > svg:first-child {
+  transform: translate(110%, -110%);
+}
+.group:hover .ada-arrow > svg:last-child,
+.ada-link:hover .ada-arrow > svg:last-child,
+.ada-link:focus-visible .ada-arrow > svg:last-child {
+  transform: translate(0, 0);
+}
+
+/* 3. Staggered 3-stroke hamburger icon */
+.ham-btn .ham-line {
+  transition: transform 0.75s cubic-bezier(0.24, 0.43, 0.15, 0.97);
+}
+.ham-btn .ham-line-in {
+  transform: translateX(-170%);
+}
+.ham-btn .ham-d1 { transition-delay: 0ms; }
+.ham-btn .ham-d2 { transition-delay: 110ms; }
+.ham-btn .ham-d3 { transition-delay: 220ms; }
+@media (hover: hover) and (pointer: fine) {
+  .ham-btn:hover .ham-line-out {
+    transform: translateX(170%);
+  }
+  .ham-btn:hover .ham-line-in {
+    transform: translateX(0);
+  }
+}
+
+/* 4. Scroll-scrubbed statement fill (.goal-scrub) */
+@property --goal-fill {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
+@keyframes goal-fill-scrub {
+  from { --goal-fill: 0%; }
+  to { --goal-fill: 100%; }
+}
+@supports (animation-timeline: view()) and (background-clip: text) {
+  @media (prefers-reduced-motion: no-preference) {
+    .goal-scrub {
+      --goal-fill: 0%;
+      color: transparent;
+      background-image: linear-gradient(
+        90deg,
+        #1C1B18 var(--goal-fill),
+        rgba(90, 87, 80, 0.38) var(--goal-fill)
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: goal-fill-scrub linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 65%;
+    }
+  }
+}
+
+/* 5. Service showcase clip-path polygon wipe + image zoom settle */
+@keyframes showcase-clip-in {
+  from {
+    clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%);
+  }
+  to {
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
+@keyframes showcase-zoom-settle {
+  from { transform: scale(1.22); }
+  to { transform: scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .showcase-wipe {
+    animation: showcase-clip-in 0.65s var(--ease-out-quint) both;
+  }
+  .showcase-zoom {
+    animation: showcase-zoom-settle 0.85s var(--ease-out-quint) both;
+  }
+}
+
+/* 6. Typewriter blinking caret + ring loader + drifting halo + rising horizon */
+@keyframes blink-caret {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+@keyframes ring-progress {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes halo-drift {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  50% { transform: translate(12rem, -2rem) rotate(15deg); }
+}
+@keyframes horizon-rise {
+  from { transform: translate(-50%, 35%) scale(0.85); }
+  to { transform: translate(-50%, 0%) scale(1.18); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .caret-blink {
+    animation: blink-caret 1s step-start infinite;
+  }
+  .ring-loader-active {
+    animation: ring-progress 5.5s linear both;
+  }
+  .halo-drift {
+    animation: halo-drift 15s ease-in-out infinite;
+  }
+  @supports (animation-timeline: view()) {
+    .horizon-circle {
+      animation: horizon-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 70%;
+    }
+  }
+}
+
+/* 7. Floating label inputs (pure CSS :placeholder-shown) */
+.float-wrap {
+  position: relative;
+}
+.float-input {
+  width: 100%;
+  min-height: 54px;
+  border-radius: 6px;
+  border: 1px solid #C8C1B4;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 1.25rem 1rem 0.45rem;
+  color: #1C1B18;
+  font-family: inherit;
+  font-size: 1rem;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+.float-input:focus {
+  border-color: #1B2E28;
+  background: #FFFFFF;
+  outline: 2px solid rgba(196, 154, 91, 0.45);
+  outline-offset: 0;
+}
+.float-label {
+  position: absolute;
+  left: 1rem;
+  top: 1rem;
+  pointer-events: none;
+  color: #5A5750;
+  font-size: 0.95rem;
+  transform-origin: left top;
+  transition: transform 0.3s var(--default-ease), color 0.3s var(--default-ease);
+}
+.float-input:focus + .float-label,
+.float-input:not(:placeholder-shown) + .float-label {
+  transform: scale(0.75) translateY(-0.95rem);
+  color: #1B2E28;
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ada-link-roll > span[aria-hidden="true"],
+  .ada-arrow > svg:last-child,
+  .ham-btn .ham-line-in {
+    display: none;
+  }
+  .caret-blink {
+    animation: none;
+    opacity: 0;
+  }
+}

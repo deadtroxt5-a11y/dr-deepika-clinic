@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.npm-cache/
+out/
+.env*.local
+data/clinic.json
+data/email-log.json
+*.log
+*.tsbuildinfo

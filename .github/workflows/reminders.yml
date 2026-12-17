@@ -1,0 +1,27 @@
+# Hourly reminder job — blueprint asks for GitHub Actions instead of
+# Vercel Cron so the site stays portable to any host.
+#
+# Required repository secrets (Settings -> Secrets and variables -> Actions):
+#   CRON_URL     e.g. https://your-domain.example/api/cron/reminders
+#   CRON_SECRET  must match the CRON_SECRET env var on the host
+name: Appointment reminders
+
+on:
+  schedule:
+    # Every hour, on the hour (UTC). The endpoint itself decides which
+    # appointments are ~24h away, so an occasional missed run is harmless.
+    - cron: "0 * * * *"
+  workflow_dispatch: {} # allow manual runs from the Actions tab
+
+jobs:
+  remind:
+    runs-on: ubuntu-latest
+    steps:
+      - name: POST to reminder endpoint
+        env:
+          CRON_URL: ${{ secrets.CRON_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$CRON_URL" ]; then echo "::warning::CRON_URL secret not set — skipping"; exit 0; fi
+          curl -fsS -X POST -H "x-cron-secret: $CRON_SECRET" "$CRON_URL"
+          echo

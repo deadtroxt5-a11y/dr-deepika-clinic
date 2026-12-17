@@ -1,0 +1,22 @@
+# Daily keep-alive ping — prevents free-tier hosts (e.g. Render/now hobby
+# dynos, Supabase free projects sleeping) from idling the site down.
+#
+# Required repository secret:
+#   SITE_HEALTH_URL  e.g. https://your-domain.example/
+name: Daily keep-alive
+
+on:
+  schedule:
+    - cron: "15 3 * * *" # daily at 03:15 UTC (08:45 IST)
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: GET homepage
+        env:
+          SITE_HEALTH_URL: ${{ secrets.SITE_HEALTH_URL }}
+        run: |
+          if [ -z "$SITE_HEALTH_URL" ]; then echo "::warning::SITE_HEALTH_URL secret not set — skipping"; exit 0; fi
+          curl -fsS -o /dev/null -w "HTTP %{http_code}\n" "$SITE_HEALTH_URL"
